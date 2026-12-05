@@ -197,4 +197,5 @@ def inicio():
 
 if __name__ == "__main__":
     main()
-    
+
+@app.route("/api/chat", methods=["POST"] 
