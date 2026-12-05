@@ -3,4 +3,4 @@ flask-cors
 requests
 gunicorn
 psycopg
-
+google-genai
