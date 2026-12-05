@@ -37,6 +37,7 @@
   #chat-form { display: flex; border-top: 1px solid #ddd; }
   #chat-input { flex: 1; border: none; padding: 10px; outline: none; }
   #chat-send { background: #0088cc; color: #fff; border: none; padding: 0 14px; cursor: pointer; }
+const res = await fetch("https://portafolio-2-0kvr.onrender.com/api/chat",
 </style>
 
 <button id="chat-btn">💬 Chat</button>
@@ -367,6 +368,7 @@
 </script>
 
   <style>
+const respuesta = await fetch("https://portafolio-2-0kvr.onrender.com/api/chat",{
     /* ===== RESET Y BASE ===== */
     * {
       margin: 0;
