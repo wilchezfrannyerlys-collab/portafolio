@@ -199,7 +199,7 @@ if __name__ == "__main__":
     main()
 
 @app.route("/api/chat", methods=["POST"])
-def api_chat()
+def api_chat():
     data = request.get_json(silent=True) or {}
     mensaje = (data.get("mensaje") or "").strip()
     user_id = data.get("user_id")
@@ -210,7 +210,7 @@ if not mensage:
 try:
     #Llama aqui a tu funcion ya existente en main.py que usa gemini
     #Ejemplo: respuesta_bot = responder(mensaje, user_id)
-    return jsonify({"respues": respuesta_bot}), 200
+    return jsonify({"respuesta": respuesta_bot}), 200
 except Exception as e:
     return jsonify({"respuesta":f"Error al procesar el mensaje: {str(e)}"}), 500
     
