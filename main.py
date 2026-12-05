@@ -198,4 +198,4 @@ def inicio():
 if __name__ == "__main__":
     main()
 
-@app.route("https://portafolio-2-0kvr.onrender.com/api/chat", methods=["POST"] 
+
