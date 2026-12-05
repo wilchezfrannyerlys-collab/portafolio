@@ -5,3 +5,5 @@ gunicorn
 psycopg
 google-genai
 python-telegram-bot
+pyTelegramBotAPI
+python-dotenv
