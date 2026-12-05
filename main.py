@@ -204,13 +204,12 @@ def api_chat():
     mensaje = (data.get("mensaje") or "").strip()
     user_id = data.get("user_id")
 
-if not mensaje:
-    return jsonify({"respuesta": "Escribe un mensaje para comenzar."}), 400
+    if not mensaje:
+        return jsonify({"respuesta": "Escribe un mensaje para comenzar."}), 400
 
-try:
-    #Llama aqui a tu funcion ya existente en main.py que usa gemini
-    #Ejemplo: respuesta_bot = responder(mensaje, user_id)
-    return jsonify({"respuesta": respuesta_bot}), 200
-except Exception as e:
-    return jsonify({"respuesta":f"Error al procesar el mensaje: {str(e)}"}), 500
+    try:
+        respuesta_bot = f"Recibido: {mensaje}"
+        return jsonify({"respuesta": respuesta_bot}), 200
+    except Exception as e:
+        return jsonify({"respuesta": f"Error al procesar el mensaje: {str(e)}"}), 500
     
