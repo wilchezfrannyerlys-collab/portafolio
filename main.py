@@ -193,7 +193,7 @@ from flask import Flask
 app= Flask(__name__)
 @app.route("/")
 def inicio():
- retutn "OK - Backend activo", 200
+ return "OK - Backend activo", 200
 
 if __name__ == "__main__":
     main()
