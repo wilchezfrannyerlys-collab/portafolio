@@ -178,7 +178,7 @@ def main() -> None:
     init_db()
 
     app = ApplicationBuilder().token(token).build()
-    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("Hola", Hola))
     app.add_handler(CommandHandler("ayuda", ayuda))
     app.add_handler(CommandHandler("guardar", guardar))
     app.add_handler(CommandHandler("notas", notas))
@@ -198,4 +198,19 @@ def inicio():
 if __name__ == "__main__":
     main()
 
+@app.route("/api/chat", methods=["POST"])
+def api_chat()
+    data = request.get_json(silent=True) or {}
+    mensaje = (data.get("mensaje") or "").strip()
+    user_id = data.get("user_id")
 
+if not mensage:
+    return jsonify({"respuesta": "Escribe un mensaje para comenzar."}), 400
+
+try:
+    #Llama aqui a tu funcion ya existente en main.py que usa gemini
+    #Ejemplo: respuesta_bot = responder(mensaje, user_id)
+    return jsonify({"respues": respuesta_bot}), 200
+except Exception as e:
+    return jsonify({"respuesta":f"Error al procesar el mensaje: {str(e)}"}), 500
+    
