@@ -204,7 +204,7 @@ def api_chat():
     mensaje = (data.get("mensaje") or "").strip()
     user_id = data.get("user_id")
 
-if not mensage:
+if not mensaje:
     return jsonify({"respuesta": "Escribe un mensaje para comenzar."}), 400
 
 try:
