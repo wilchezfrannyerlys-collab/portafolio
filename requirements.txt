@@ -4,3 +4,4 @@ requests
 gunicorn
 psycopg
 google-genai
+python-telegram-bot
