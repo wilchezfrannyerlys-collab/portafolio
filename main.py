@@ -184,7 +184,7 @@ def main() -> None:
     app.add_handler(CommandHandler("notas", notas))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, responder_con_gemini))
 
-    print("Bot encendido")
+    print("Bot_app encendido")
     app.run_polling()
 
 
