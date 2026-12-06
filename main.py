@@ -5,34 +5,41 @@ from google import genai
 from telegram import Update 
 from telegram.ext import ( ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters, ) 
 
-load_dotenv() ai_client = genai.Client() def obtener_token() -> str: token = os.getenv("BOT_TOKEN", "")
-    .strip() if not token: raise ValueError("Falta la variable de entorno BOT_TOKEN.") 
+load_dotenv()
+ai_client = genai.Client() 
+def obtener_token() -> 
+     str: token = os.getenv("BOT_TOKEN", "")
+    .strip()
+if not token: raise ValueError("Falta la variable de entorno BOT_TOKEN.") 
 return token def get_connection() -> 
 psycopg.Connection: db_url = os.getenv("DATABASE_URL", "")
-    .strip() if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.") 
-return psycopg.connect(db_url) def init_db() -> 
-None: """Crea las tablas en PostgreSQL si aún no existen.""" 
-    with get_connection() 
+    .strip()
+if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.") 
+return psycopg.connect(db_url) 
+def init_db() -> 
+None: """Crea las tablas en PostgreSQL si aún no existen.""" with 
+get_connection() 
 as conn: with conn.cursor()
-as cursor: cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
-    cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
+as cursor: cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ ) cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
 conn.commit() 
 def registrar_usuario(
     user_id: int, 
     nombre: str | None, 
-    username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""
-        with get_connection() 
+    username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe.""" with
+get_connection() 
 as conn: with conn.cursor() 
 as cursor: cursor.execute( """ INSERT INTO usuarios (user_id, nombre, username) VALUES (%s, %s, %s) ON CONFLICT (user_id) DO UPDATE SET nombre = EXCLUDED.nombre, username = EXCLUDED.username """,
      (user_id, nombre, username), )
     conn.commit() 
 def guardar_nota(
     user_id: int,
-     contenido: str) -> None: with get_connection()
+     contenido: str) -> None: with 
+         get_connection()
 as conn: with conn.cursor() 
 as cursor: cursor.execute( "INSERT INTO notas (user_id, contenido) VALUES (%s, %s)", (user_id, contenido), ) 
 conn.commit() 
-def obtener_notas(user_id: int) -> list[tuple[int, str]]: with get_connection()
+def obtener_notas(user_id: int) -> list[tuple[int, str]]: with 
+    get_connection()
 as conn: with conn.cursor()
 as cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
 return cursor.fetchall()
@@ -48,7 +55,8 @@ update.message: return for i in range(
     update.message.reply_text(texto[i : i + tamano]) 
 async def start(update: Update, 
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user 
-        if not user or not update.message: return registrar_usuario(user.id, user.first_name, user.username) 
+        if not user or not update.message: return
+            registrar_usuario(user.id, user.first_name, user.username) 
      await update.message.reply_text( f"¡Hola, {user.first_name}! Tu bot está conectado a PostgreSQL y Gemini.\n" "Escribe /ayuda para ver los comandos o envíame cualquier pregunta." )
 async def ayuda(
                 update: Update,
