@@ -7,8 +7,7 @@ from telegram.ext import ( ApplicationBuilder, CommandHandler, ContextTypes, Mes
 
 load_dotenv()
 ai_client = genai.Client() 
-def obtener_token() -> 
-     str: token = os.getenv("BOT_TOKEN", "")
+def obtener_token() -> str: token = os.getenv("BOT_TOKEN", "")
     .strip()
 if not token: raise ValueError("Falta la variable de entorno BOT_TOKEN.") 
 return token def get_connection() -> 
@@ -46,8 +45,7 @@ return cursor.fetchall()
 async def enviar_fragmentos(
     update: Update,
     texto: str, 
-    tamano: int = 4096) -> 
-None: if not 
+    tamano: int = 4096) -> None: if not 
 update.message: return for i in range(
     0, 
     len(texto), 
@@ -66,13 +64,15 @@ async def ayuda(
 async def guardar(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not 
-    update.message: return registrar_usuario(user.id, user.first_name, user.username)
+    update.message: return 
+registrar_usuario(user.id, user.first_name, user.username)
 args = context.args or [] texto = " ".join(args)
 .strip() if not texto: await update.message.reply_text("Uso correcto: /guardar Comprar café") 
 return guardar_nota(user.id, texto) 
 await update.message.reply_text("Nota guardada en PostgreSQL.") 
 async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not 
-    update.message: return registrar_usuario(user.id, user.first_name, user.username) 
+    update.message: return 
+registrar_usuario(user.id, user.first_name, user.username) 
 filas = obtener_notas(user.id)
 if not filas: await update.message.reply_text("Aún no tienes notas guardadas.") 
     return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}" for nota_id, contenido in filas )
@@ -83,8 +83,8 @@ registrar_usuario(user.id, user.first_name, user.username)
 prompt = update.message.text 
 try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) 
     texto_respuesta = response.text or "No pude generar una respuesta." 
-except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" 
-await enviar_fragmentos(update, texto_respuesta) 
+except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" await
+enviar_fragmentos(update, texto_respuesta) 
 def main() -> None: token = obtener_token()
     if not os.getenv("GEMINI_API_KEY", "")
     .strip(): raise ValueError("Falta la variable de entorno GEMINI_API_KEY.") 
