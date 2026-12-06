@@ -11,7 +11,8 @@ return token def get_connection() ->
 psycopg.Connection: db_url = os.getenv("DATABASE_URL", "")
     .strip() if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.") 
 return psycopg.connect(db_url) def init_db() -> 
-None: """Crea las tablas en PostgreSQL si aún no existen.""" with get_connection() 
+None: """Crea las tablas en PostgreSQL si aún no existen.""" 
+    with get_connection() 
 as conn: with conn.cursor()
 as cursor: cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
     cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
@@ -48,7 +49,7 @@ update.message: return for i in range(
 async def start(update: Update, 
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user 
         if not user or not update.message: return registrar_usuario(user.id, user.first_name, user.username) 
-            await update.message.reply_text( f"¡Hola, {user.first_name}! Tu bot está conectado a PostgreSQL y Gemini.\n" "Escribe /ayuda para ver los comandos o envíame cualquier pregunta." )
+     await update.message.reply_text( f"¡Hola, {user.first_name}! Tu bot está conectado a PostgreSQL y Gemini.\n" "Escribe /ayuda para ver los comandos o envíame cualquier pregunta." )
 async def ayuda(
                 update: Update,
                 context: ContextTypes.DEFAULT_TYPE) -> None: if not 
@@ -57,7 +58,8 @@ async def ayuda(
 async def guardar(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not 
-    update.message: return registrar_usuario(user.id, user.first_name, user.username) args = context.args or [] texto = " ".join(args)
+    update.message: return registrar_usuario(user.id, user.first_name, user.username)
+args = context.args or [] texto = " ".join(args)
 .strip() if not texto: await update.message.reply_text("Uso correcto: /guardar Comprar café") 
 return guardar_nota(user.id, texto) 
 await update.message.reply_text("Nota guardada en PostgreSQL.") 
@@ -68,14 +70,18 @@ if not filas: await update.message.reply_text("Aún no tienes notas guardadas.")
     return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}" for nota_id, contenido in filas )
 await enviar_fragmentos(update, respuesta)
 async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not update.message or not 
-    update.message.text: return registrar_usuario(user.id, user.first_name, user.username) 
-prompt = update.message.text try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) 
+    update.message.text: return 
+registrar_usuario(user.id, user.first_name, user.username) 
+prompt = update.message.text 
+try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) 
     texto_respuesta = response.text or "No pude generar una respuesta." 
-except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" await enviar_fragmentos(update, texto_respuesta) 
-def main() -> None: token = obtener_token() if not os.getenv("GEMINI_API_KEY", "")
+except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" 
+await enviar_fragmentos(update, texto_respuesta) 
+def main() -> None: token = obtener_token()
+    if not os.getenv("GEMINI_API_KEY", "")
     .strip(): raise ValueError("Falta la variable de entorno GEMINI_API_KEY.") 
 init_db() app = ApplicationBuilder()
-.token(BOT_TOKEN)
+.token(token)
 .build() 
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("ayuda", ayuda)) 
