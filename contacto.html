@@ -1,58 +1,188 @@
-<!doctype html>
-<html> 
-<head>     
-             <meta charset="utf-8">
-             <meta name="viewport" content="width=device-width, initial-scale=1">
-    <header> 
-        <style>
-            contacto{
-                border-block-start-color: 5;
-                top:10;
-                color: #e0f7ffa;
-            }
-            body {
-      /* LOCAL SPACE BACKGROUND */
-      background: #000 url('space-exploration.jpg') no-repeat center center fixed;
-      background-size: cover;
-      color: #e0f7fa;
-      font-family: 'Exo 2', sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      position: relative;
-    }
 
-        </style>
-<contenido Lera> 
-    <h1>   <h1> Portafolio Profesional</h1>
-    <h1> Frannyerlys Wilchez </h1> <p style="color:hsla(200,100%,40%,0.6); font-size:18px;"></p></h1>
-     
-    <nav> 
-          <ul>
-              <li><a href="index.html">Inicio</a></li>
-              <li><a href=" revición de experiencia.html">Revición de Experiencia</a></li>
-              <li><a href="contacto.html">Contacto</a></li>
-          </ul>
-    </nav>
-
+<!DOCTYPE html>
+<html lang="es"> 
+  <head> <meta charset="utf-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contacto | Portafolio Profesional</title> 
+    <link rel="stylesheet" href="css/style.css" /> 
+    <style> 
+  body { 
+   background: #000 url("space-exploration.jpg") no-repeat center center fixed;
+  background-size: cover; 
+  color: #e0f7fa;
+  font-family: "Exo 2", Arial, sans-serif; 
+  line-height: 1.6; 
+  margin: 0; padding: 24px;
+  overflow-x: hidden;
+      } 
+  nav ul { 
+  list-style: none; 
+  padding: 0; display: flex; 
+  gap: 16px; flex-wrap: wrap; 
+}
+  nav a { 
+  color: #80deea; 
+  } 
+    .banner-contacto { 
+     max-width: 100%;
+    height: auto; 
+     display: block;
+    margin: 16px 0; 
+      }
+      /* Botón flotante para abrir/cerrar el chat /.
+      btn-chat-toggle { 
+      position: fixed;
+      bottom: 24px; 
+      right: 24px; 
+      background-color: #0088cc; 
+      color: #ffffff;
+      border: none; 
+      padding: 14px 20px; 
+      font-size: 15px;
+      border-radius: 999px; 
+      cursor: pointer; 
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      } 
+      .btn-chat-toggle:hover {
+      background-color: #006fa6; 
+      } / Ventana del chatbot sobre la misma página */
+    
+      .chat-panel {                                                      
+      display: none; 
+       position: fixed;
+       bottom: 84px; 
+       right: 24px;
+       width: 340px; 
+       max-width: calc(100vw - 32px); 
+       background: #ffffff; 
+       color: #222222; 
+      border-radius: 12px; 
+       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+       overflow: hidden;
+      border: 1px solid #e2e8f0;
+          } 
+      
+      .chat-panel.abierto { 
+        display: flex; 
+        flex-direction: column; 
+      }
+      
+      .chat-header {
+      background: #0088cc; 
+     color: #ffffff; 
+    padding: 12px 16px; 
+    font-weight: bold;
+      }
+      
+      .chat-mensajes {
+       padding: 12px; 
+       height: 240px; 
+       overflow-y: auto; 
+        display: flex; 
+       flex-direction: column; 
+       gap: 8px;
+       font-size: 14px; 
+      }
+      
+      .msg {
+        padding: 8px 12px;
+        border-radius: 10px; 
+         max-width: 85%; word-wrap: break-word;
+      } 
+      
+      .msg.usuario { 
+        background: #dcf2ff; 
+        align-self: flex-end; 
+      } 
+      
+      .msg.bot { 
+        background: #f1f5f9; 
+         align-self: flex-start;
+      }
+      
+      .chat-form { 
+        display: flex; 
+       border-top: 1px solid #e2e8f0; 
+      } 
+      
+      .chat-form input { 
+        flex: 1;
+        border: none; 
+        padding: 10px 12px; 
+         font-size: 14px;
+        outline: none; 
+      } 
+      
+      .chat-form button {
+      background: #0088cc; 
+       color: #ffffff;
+       border: none; 
+      padding: 0 16px; 
+       cursor: pointer; 
+       font-size: 14px; 
+      }
+      .chat-form button:hover { 
+        background: #006fa6; 
+      }
+    </style>
+  </head> 
+  <body>
+    <header> <h1>Portafolio Profesional</h1>
+      <h2>Frannyerlys Wilchez</h2> 
+      <nav> 
+        <ul> <li><a href="index.html">Inicio</a></li> 
+          <li><a href="experiencia.html">Revisión de Experiencia</a></li>
+          <li><a href="contacto.html">Contacto</a></li> 
+        </ul> 
+      </nav>
     </header>
-
-    <main>
+    <main> <h1>Contacto</h1> 
+      <p>Contactar a este correo: <strong>wilchezfrannyerlys@gmail.com</strong></p> 
+      <img class="banner-contacto" src="https://financialcrimeacademy.org/wp-content/uploads/2023/03/2-67-768x432.jpg" width="1500" height="510" alt="Banner de contacto" /> </main> 
+    <footer> <p>&copy; Frannyerlys Wilchez</p> </footer> 
+    <button type="button" class="btn-chat-toggle" id="btnToggleChat"> Abrir chat </button> 
+    <div class="chat-panel" id="chatPanel" aria-live="polite"> 
+      <div class="chat-header">Asistente</div> <div class="chat-mensajes" id="chatMensajes"> <div class="msg bot">¡Hola! Escríbeme tu consulta aquí mismo.</div> 
+      </div> <form class="chat-form" id="chatForm"> <input type="text" id="inputMensaje" placeholder="Escribe un mensaje..." autocomplete="off" required /> 
+        <button type="submit" id="btnEnviar">Enviar</button> 
+      </form> </div> 
+    <script> const btnToggle = document.getElementById("btnToggleChat"); 
+      const panel = document.getElementById("chatPanel"); 
+      const form = document.getElementById("chatForm"); 
+      const input = document.getElementById("inputMensaje"); 
+      const btnEnviar = document.getElementById("btnEnviar");
+      const mensajesBox = document.getElementById("chatMensajes"); 
+      btnToggle.addEventListener("click", () => { const estaAbierto = panel.classList.toggle("abierto"); 
+      btnToggle.textContent = estaAbierto ? "Cerrar chat" : "Abrir chat";
+        if (estaAbierto) { 
+        input.focus(); } }); 
+      function agregarMensaje(texto, remitente) {
+      const div = document.createElement("div"); 
+      div.className = msg ${remitente};
+      div.textContent = texto;
+       mensajesBox.appendChild(div);
+        mensajesBox.appendChild(div);
         
-    </main>
-
-    <footer> <h2>contacto</h2>
-    <p>Contatar a este correo</p>
-     <p> wilchezfrannyerlys@gmail.com</p>
-    </footer>
-
-    <body> 
-    <title>Bienvenido</title>
-    <link rel="stylesheet" href="css/style.css">
-
-</head>
- <img src="    https://financialcrimeacademy.org/wp-content/uploads/2023/03/2-67-768x432.jpg" width="1500" height="510">
- <br>
-     
- </body>  
-</contenido Lera> 
+       mensajesBox.scrollTop = mensajesBox.scrollHeight;
+        return div; } form.addEventListener("submit", async (event) => { event.preventDefault();
+        const texto = input.value.trim();
+        if (!texto) return;
+        agregarMensaje(texto, "usuario"); 
+        input.value = ""; btnEnviar.disabled = true; 
+        const escribiendo = agregarMensaje("Escribiendo...", "bot"); 
+        try { // Reemplaza "/api/chat" por la URL completa de tu backend si el HTML está en GitHub Pages const respuesta = await fetch("/api/chat",{ method: "POST", 
+          headers: {
+            "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: texto }) }); 
+      if (!respuesta.ok) { throw new Error("Error en la respuesta del servidor"); 
+              } 
+      const data = await respuesta.json(); 
+      escribiendo.textContent = data.respuesta || "Sin respuesta del bot."; }
+      catch (error) {
+        escribiendo.textContent = "No se pudo conectar con el chatbot.";
+        }
+        finally { btnEnviar.disabled = false; 
+                 input.focus(); } }); 
+           </script> 
+    </body> 
 </html>
