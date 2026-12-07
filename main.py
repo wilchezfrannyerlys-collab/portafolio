@@ -41,7 +41,7 @@ cursor: cursor.execute( "INSERT INTO notas (user_id, contenido) VALUES (%s, %s)"
 conn.commit() 
 def obtener_notas(user_id: int) -> list[tuple[int, str]]: 
      with get_connection() as conn:
-    with conn.cursor() as cur:
+  
         cur.execute("SELECT * FROM obtener_notas;")
         filas = cur.fetchall() 
 cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", 
