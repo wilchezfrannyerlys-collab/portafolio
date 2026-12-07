@@ -50,8 +50,8 @@ return cursor.fetchall()
 async def enviar_fragmentos(update: Update, 
                             texto: str,
                             tamano: int = 4096) -> None: withget_connection()
-if not update.message:  return for
-              i  in range( 0,
+if not update.message:  
+           return for   i  in range( 0,
                           len(texto),
                           tamano):
         await update.message.reply_text(texto[i : i + tamano]) 
