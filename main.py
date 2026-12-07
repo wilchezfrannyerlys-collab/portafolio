@@ -43,6 +43,7 @@ def init_db() -> None:
                 """
                 
             )
+          
             cur.execute(
                 """
                 CREATE TABLE IF NOT EXISTS notas (
