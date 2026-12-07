@@ -109,6 +109,7 @@ if not filas:
         await update.message.reply_text("Aún no tienes notas guardadas.")
         return
 
+
     respuesta = "Tus notas:\n" + "\n".join(f"• #{nota_id}: {contenido}"
                                            for nota_id, contenido in filas
     )
