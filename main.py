@@ -140,7 +140,7 @@ try:
             contents=prompt,
         )
         texto_respuesta = response.text or "No pude generar una respuesta."
-    except Exception as e:
+    except Exception as e: 
         texto_respuesta = f"Error al consultar Gemini: {e}"
 
     await enviar_fragmentos(update, texto_respuesta)
