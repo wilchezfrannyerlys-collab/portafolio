@@ -134,8 +134,10 @@ registrar_usuario(user.id, user.first_name, user.username)
 
 prompt = update.message.text
 
-try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) texto_respuesta = response.text or "No pude generar una respuesta." 
+try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, )
+ 
 
+texto_respuesta = response.text or "No pude generar una respuesta." 
    
 
 except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" await
