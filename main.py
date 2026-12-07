@@ -121,7 +121,8 @@ await enviar_fragmentos(update, respuesta)
 
 async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  withget_connection()
     
-   user = update.effective_user
+ 
+user = update.effective_user
 
     if not user or not update.message or not update.message.text:
         return
