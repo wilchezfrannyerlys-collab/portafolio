@@ -106,7 +106,8 @@ registrar_usuario(user.id, user.first_name, user.username)
 filas = obtener_notas(user.id)
     
 if not filas: await update.message.reply_text("Aún no tienes notas guardadas.") 
-    return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}" for nota_id, contenido in filas )
+    return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}"
+                                                  for nota_id, contenido in filas )
 await enviar_fragmentos(update, respuesta)
 async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not update.message or not 
     update.message.text: return 
