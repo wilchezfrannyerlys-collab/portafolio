@@ -124,7 +124,8 @@ async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYP
  
 user = update.effective_user
 
-    if not user or not update.message or not update.message.text:
+   
+if not user or not update.message or not update.message.text:
         return
 
     registrar_usuario(user.id, user.first_name, user.username)
