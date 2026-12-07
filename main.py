@@ -32,7 +32,15 @@ def get_connection() -> psycopg.Connection:
     db_url = os.getenv("DATABASE_URL", "").strip()
     if not db_url:
         raise ValueError("Falta la variable de entorno DATABASE_URL.")
-    return psycopg.connect(db_url)
+
+    if db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+    if "sslmode=" not in db_url:
+        sep = "&" if "?" in db_url else "?"
+        db_url = f"{db_url}{sep}sslmode=require"
+
+    return psycopg.connect(db_url, connect_timeout=10)
 
 
 def init_db() -> None:
@@ -48,6 +56,8 @@ def init_db() -> None:
                 )
                 """
             )
+             
+        conn.commit()
             cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS notas (
