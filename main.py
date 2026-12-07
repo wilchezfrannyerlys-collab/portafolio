@@ -20,8 +20,7 @@ conn.commit()
 def registrar_usuario(
     user_id: int, 
     nombre: str | None, 
-    username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe.""" 
-        withget_connection() 
+    username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe.""" withget_connection() 
 as conn: with conn.cursor() 
 as cursor: cursor.execute( """ INSERT INTO usuarios (user_id, nombre, username) VALUES (%s, %s, %s) ON CONFLICT (user_id) DO UPDATE SET nombre = EXCLUDED.nombre, username = EXCLUDED.username """,
      (user_id, nombre, username), )
@@ -40,9 +39,7 @@ async def enviar_fragmentos(
     update: Update,
     texto: str, 
     tamano: int = 4096) -> None: if not 
-update.message: return for i in range( 0, 
-                                      len(texto), tamano): await 
-                                     update.message.reply_text(texto[i : i + tamano]) 
+update.message: return for i in range( 0,len(texto), tamano): await update.message.reply_text(texto[i : i + tamano]) 
 async def start(update: Update, 
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user 
         if not user or not update.message: return
