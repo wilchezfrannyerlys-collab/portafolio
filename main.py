@@ -148,11 +148,8 @@ except Exception as e:
     
 await enviar_fragmentos(update, texto_respuesta)
 
-   init_db()
-    app = ApplicationBuilder().token(token).build()
-
-.token(token)
-.build() 
+   init_db():
+app = ApplicationBuilder().token(token).build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("ayuda", ayuda)) 
 app.add_handler(CommandHandler("guardar", guardar))
