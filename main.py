@@ -22,7 +22,7 @@ with get_connection() as conn:
         cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
         cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
 conn.commit() 
-def registrar_usuario(
+def registrar_usuario( 
     user_id: int, 
     nombre: str | None, username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""
    with get_connection() as conn:
