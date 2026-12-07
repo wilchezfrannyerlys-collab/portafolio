@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from google import genai 
 from telegram import Update 
 from telegram.ext import ( ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters, ) 
- 
+  
 load_dotenv()  
 ai_client = genai.Client() 
 def obtener_token() -> str: token = os.getenv("BOT_TOKEN", "").strip()
