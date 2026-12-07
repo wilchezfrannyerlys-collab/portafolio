@@ -56,7 +56,7 @@ if not update.message:
     return
 
 for i in range(0, len(texto), tamano):
-    await update.message.reply_text(texto[i : i + tamano])
+        await update.message.reply_text(texto[i : i + tamano])
        
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     with get_connection() as conn:
