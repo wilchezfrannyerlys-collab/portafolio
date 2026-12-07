@@ -52,7 +52,7 @@ def init_db() -> None:
                 CREATE TABLE IF NOT EXISTS usuarios (
                     user_id BIGINT PRIMARY KEY,
                     nombre TEXT,
-                    username TEXT
+                    username TEXT 
                 )
                 """
             )
