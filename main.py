@@ -148,6 +148,7 @@ except Exception as e:
     
 await enviar_fragmentos(update, texto_respuesta)
 
+def main():
    init_db()
 
 
