@@ -15,7 +15,7 @@ if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.")
 return psycopg.connect(db_url) 
 def init_db() -> None: """Crea las tablas en PostgreSQL si aún no existen."""  
 withget_connection() 
-as conn: with conn.cursor() as cur:
+  with conn.cursor() as cur:
     cur.execute("SELECT 1;")
     resultado = cur.fetchall()
 as cursor: 
