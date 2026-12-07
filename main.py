@@ -58,7 +58,7 @@ def init_db() -> None:
             )
              
         conn.commit()
-            cursor.execute(
+            cur.execute(
                 """
                 CREATE TABLE IF NOT EXISTS notas (
                     id SERIAL PRIMARY KEY,
