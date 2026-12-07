@@ -93,7 +93,8 @@ return guardar_nota(user.id, texto)
 await update.message.reply_text("Nota guardada en PostgreSQL.") 
 async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  withget_connection()
     
-  user = update.effective_user
+  
+user = update.effective_user
 
     if not user or not update.message:
         return
