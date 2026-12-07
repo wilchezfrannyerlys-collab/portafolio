@@ -9,8 +9,8 @@ load_dotenv()
 ai_client = genai.Client() 
 def obtener_token() -> str: token = os.getenv("BOT_TOKEN", "").strip()
 if not token: raise ValueError("Falta la variable de entorno BOT_TOKEN.") 
-return token def get_connection() -> psycopg.Connection: db_url = 
-    os.getenv("DATABASE_URL", "").strip()
+return token 
+def get_connection() -> psycopg.Connection: db_url = os.getenv("DATABASE_URL", "").strip()
 if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.") 
 return psycopg.connect(db_url) 
 def init_db() -> None: """Crea las tablas en PostgreSQL si aún no existen.""" with 
