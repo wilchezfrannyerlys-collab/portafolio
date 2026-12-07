@@ -70,8 +70,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     )
 async def ayuda(
                 update: Update,  context: ContextTypes.DEFAULT_TYPE) -> None: withget_connection()
-               if not update.message: return await 
-                   update.message.reply_text( "Comandos disponibles:\n" "/start - Iniciar el bot\n" "/ayuda - Mostrar este mensaje\n" "/guardar <texto> - Guardar una nota en PostgreSQL\n" "/notas - Ver tus notas guardadas\n\n" "Cualquier otro mensaje se lo enviaré a Gemini para responderte." ) 
+               if not update.message:  
+             return await   update.message.reply_text( "Comandos disponibles:\n" "/start - Iniciar el bot\n" "/ayuda - Mostrar este mensaje\n" "/guardar <texto> - Guardar una nota en PostgreSQL\n" "/notas - Ver tus notas guardadas\n\n" "Cualquier otro mensaje se lo enviaré a Gemini para responderte." ) 
 async def guardar(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not 
