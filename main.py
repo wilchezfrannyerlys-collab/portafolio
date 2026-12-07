@@ -115,7 +115,6 @@ respuesta = "Tus notas:\n" + "\n".join(
         f"• #{nota_id}: {contenido}"
         for nota_id, contenido in filas
     )
-        
     await enviar_fragmentos(update, respuesta)
 
 async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  withget_connection()
