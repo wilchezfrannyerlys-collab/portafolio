@@ -91,10 +91,15 @@ texto = " ".join(args).strip()
 if not texto: await update.message.reply_text("Uso correcto: /guardar Comprar café") 
 return guardar_nota(user.id, texto) 
 await update.message.reply_text("Nota guardada en PostgreSQL.") 
-async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not 
+async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  withget_connection()
+    
+    user = update.effective_user
+    if not user or not 
+
     update.message: return 
 registrar_usuario(user.id, user.first_name, user.username) 
 filas = obtener_notas(user.id)
+
 if not filas: await update.message.reply_text("Aún no tienes notas guardadas.") 
     return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}" for nota_id, contenido in filas )
 await enviar_fragmentos(update, respuesta)
