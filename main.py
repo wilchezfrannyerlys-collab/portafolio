@@ -62,8 +62,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         if not user or not update.message:
             return
         registrar_usuario(user.id, user.first_name, user.username)
-     await update.message.reply_text( f"¡Hola, {user.first_name}!
-         Tu bot está conectado a PostgreSQL y Gemini.\n"
+     await update.message.reply_text( f"¡Hola, {user.first_name}
+     !Tu bot está conectado a PostgreSQL y Gemini.\n"
         "Escribe /ayuda para ver los comandos o envíame cualquier pregunta."
     )
 async def ayuda(
