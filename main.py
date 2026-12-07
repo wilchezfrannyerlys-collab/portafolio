@@ -47,8 +47,8 @@ with get_connection() as conn:
         filas = cur.fetchall() 
 cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
 return cursor.fetchall()
-async def enviar_fragmentos(update: Update, texto: str, tamano: int = 4096) -> None: if not update.message:  return for 
-i in range( 0,len(texto),tamano):
+async def enviar_fragmentos(update: Update, texto: str, tamano: int = 4096) -> None: if not update.message:  return for i in range( 0,len(texto),tamano):
+
                           
     await update.message.reply_text(texto[i : i + tamano]) 
 async def start(update: Update, 
