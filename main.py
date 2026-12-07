@@ -47,8 +47,6 @@ def obtener_notas(user_id: int) -> list[tuple[int, str]]:
 cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", 
                        (user_id,),
                       )  
-
-  return cursor.fetchall()
   async def enviar_fragmentos(update: Update, 
                             texto: str,
                             tamano: int = 4096) -> None:  
