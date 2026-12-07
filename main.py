@@ -34,7 +34,7 @@ with get_connection() as conn:
 def guardar_nota(
     user_id: int,
      contenido: str) -> None: withget_connection()
-with get_connection() as conn:
+    with get_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM guardar_notas;")
         filas = cur.fetchall()
@@ -48,11 +48,11 @@ with get_connection() as conn:
 cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", 
                        (user_id,),
                       ) 
-return cursor.fetchall()
-async def enviar_fragmentos(update: Update, 
+  return cursor.fetchall()
+  async def enviar_fragmentos(update: Update, 
                             texto: str,
                             tamano: int = 4096) -> None:  
-if not update.message:
+  if not update.message:
     return
 
 for i in range(0, len(texto), tamano):
