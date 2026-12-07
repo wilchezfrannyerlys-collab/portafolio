@@ -82,7 +82,7 @@ user = update.effective_user
 if not user or not update.message:
         return
     
-    registrar_usuario(user.id,   user.first_name,  user.username) 
+    registrar_usuario(user.id, user.first_name, user.username) 
 args = context.args or [] texto = " ".join(args)
 .strip() 
 if not texto: await update.message.reply_text("Uso correcto: /guardar Comprar café") 
