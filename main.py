@@ -128,7 +128,8 @@ user = update.effective_user
 if not user or not update.message or not update.message.text:
         return
 
-    registrar_usuario(user.id, user.first_name, user.username)
+    
+registrar_usuario(user.id, user.first_name, user.username)
     prompt = update.message.text
 
 try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) 
