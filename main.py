@@ -95,6 +95,7 @@ async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  wi
     
     user = update.effective_user
 
+
     if not user or not update.message: 
         return 
         
