@@ -138,9 +138,9 @@ try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-f
  
        
 
-texto_respuesta = response.text or "No pude generar una respuesta."
-    except Exception as e:
-        texto_respuesta = f"Error al consultar Gemini: {e}"
+texto_respuesta = response.text or "No pude generar una respuesta." except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}"
+   
+       
 
     await enviar_fragmentos(update, texto_respuesta)
 def main() -> None: token = obtener_token()
