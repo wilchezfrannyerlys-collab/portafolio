@@ -47,9 +47,8 @@ with get_connection() as conn:
         filas = cur.fetchall() 
 cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
 return cursor.fetchall()
-async def enviar_fragmentos(update: Update,
-                            texto: str, 
-                         tamano: int = 4096) -> None: if not update.message:  return for i in range( 0,len(texto),tamano):
+async def enviar_fragmentos(update: Update, texto: str, tamano: int = 4096) -> None: if not update.message:  return for 
+i in range( 0,len(texto),tamano):
                           
     await update.message.reply_text(texto[i : i + tamano]) 
 async def start(update: Update, 
@@ -59,8 +58,8 @@ async def start(update: Update,
      await update.message.reply_text( f"¡Hola, {user.first_name}! Tu bot está conectado a PostgreSQL y Gemini.\n" "Escribe /ayuda para ver los comandos o envíame cualquier pregunta." )
 async def ayuda(
                 update: Update,
-                context: ContextTypes.DEFAULT_TYPE) -> None: if not 
-               update.message: return await 
+                context: ContextTypes.DEFAULT_TYPE) -> None: if not update.message: return await 
+               
     update.message.reply_text( "Comandos disponibles:\n" "/start - Iniciar el bot\n" "/ayuda - Mostrar este mensaje\n" "/guardar <texto> - Guardar una nota en PostgreSQL\n" "/notas - Ver tus notas guardadas\n\n" "Cualquier otro mensaje se lo enviaré a Gemini para responderte." ) 
 async def guardar(
     update: Update,
