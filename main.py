@@ -96,7 +96,7 @@ async def notas(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  wi
   
 user = update.effective_user
 
-    if not user or not update.message:
+   if not user or not update.message:
         return
 
     registrar_usuario(user.id, user.first_name, user.username)
