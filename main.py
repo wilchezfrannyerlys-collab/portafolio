@@ -36,13 +36,16 @@ def guardar_nota(
      contenido: str) -> None: withget_connection()
 with get_connection() as conn:
     with conn.cursor() as cur:
-        cur.execute("SELECT * FROM usuarios;")
+        cur.execute("SELECT * FROM guardar_notas;")
         filas = cur.fetchall()
 cursor: cursor.execute( "INSERT INTO notas (user_id, contenido) VALUES (%s, %s)", (user_id, contenido), ) 
 conn.commit() 
 def obtener_notas(user_id: int) -> list[tuple[int, str]]: withget_connection()
-as conn: with conn.cursor()
-as cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
+with get_connection() as conn:
+    with conn.cursor() as cur:
+        cur.execute("SELECT * FROM obtener_notas;")
+        filas = cur.fetchall() 
+cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
 return cursor.fetchall()
 async def enviar_fragmentos(
     update: Update,
