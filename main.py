@@ -24,8 +24,7 @@ with get_connection() as conn:
 conn.commit() 
 def registrar_usuario( 
     user_id: int, 
-    nombre: str | None, username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""
-  withget_connection()
+    nombre: str | None, username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""  
 with get_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM usuarios;")
