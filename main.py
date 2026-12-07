@@ -33,7 +33,7 @@ with get_connection() as conn:
     conn.commit() 
 def guardar_nota(
     user_id: int,
-     contenido: str) -> None: with get_connection()
+     contenido: str) -> None: withget_connection()
 as conn: with conn.cursor() 
 as cursor: cursor.execute( "INSERT INTO notas (user_id, contenido) VALUES (%s, %s)", (user_id, contenido), ) 
 conn.commit() 
