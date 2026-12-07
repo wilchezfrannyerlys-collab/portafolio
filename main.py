@@ -77,9 +77,8 @@ async def guardar(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE) -> None: withget_connection()
         
-        user = update.effective_user
-     if not user or not 
-    update.message: return 
+        user = update.effective_userif not user or not update.message: return 
+     
 registrar_usuario(user.id, 
                   user.first_name,
                   user.username)
