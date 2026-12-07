@@ -51,7 +51,7 @@ cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDE
 return cursor.fetchall()
 async def enviar_fragmentos(update: Update, 
                             texto: str,
-                            tamano: int = 4096) -> None: withget_connection()
+                            tamano: int = 4096) -> None:  
 if not update.message:
     return
 
