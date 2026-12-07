@@ -25,9 +25,11 @@ conn.commit()
 def registrar_usuario(
     user_id: int, 
     nombre: str | None, username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""
+   with get_connection() as conn:
     with conn.cursor() as cur:
+        cur.execute("SELECT * FROM usuarios;")
         filas = cur.fetchall()
-        as cursor: cursor.execute( """ INSERT INTO usuarios (user_id, nombre, username) VALUES (%s, %s, %s) ON CONFLICT (user_id) DO UPDATE SET nombre = EXCLUDED.nombre, username = EXCLUDED.username """,(user_id, nombre, username), )
+        cursor: cursor.execute( """ INSERT INTO usuarios (user_id, nombre, username) VALUES (%s, %s, %s) ON CONFLICT (user_id) DO UPDATE SET nombre = EXCLUDED.nombre, username = EXCLUDED.username """,(user_id, nombre, username), )
     conn.commit() 
 def guardar_nota(
     user_id: int,
