@@ -18,8 +18,7 @@ withget_connection()
 with get_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM usuarios;")
-        filas = cur.fetchall()
-as cursor: 
+        filas = cur.fetchall() as cursor: 
 cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
 cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
 conn.commit() 
