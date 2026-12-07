@@ -15,7 +15,7 @@ if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.")
 return psycopg.connect(db_url) 
 def init_db() -> None: """Crea las tablas en PostgreSQL si aún no existen."""  
 withget_connection() 
-with get_connection() as conn:
+  with get_connection() as conn:
     with conn.cursor() as cur:
         filas = cur.fetchall() 
         cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
@@ -24,7 +24,6 @@ conn.commit()
 def registrar_usuario(
     user_id: int, 
     nombre: str | None, username: str | None) -> None: """Inserta el usuario o actualiza sus datos si ya existe."""
-         with get_connection() as conn:
     with conn.cursor() as cur:
         filas = cur.fetchall()
         as cursor: cursor.execute( """ INSERT INTO usuarios (user_id, nombre, username) VALUES (%s, %s, %s) ON CONFLICT (user_id) DO UPDATE SET nombre = EXCLUDED.nombre, username = EXCLUDED.username """,(user_id, nombre, username), )
