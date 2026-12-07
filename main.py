@@ -41,6 +41,7 @@ def init_db() -> None:
                     username TEXT
                 );
                 """
+                
             )
             cur.execute(
                 """
