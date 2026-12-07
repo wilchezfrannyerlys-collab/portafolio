@@ -40,7 +40,7 @@ def guardar_nota(
 cursor: cursor.execute( "INSERT INTO notas (user_id, contenido) VALUES (%s, %s)", (user_id, contenido), ) 
 conn.commit() 
 def obtener_notas(user_id: int) -> list[tuple[int, str]]: withget_connection()
-    with get_connection() as conn:
+    
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM obtener_notas;")
         filas = cur.fetchall() 
