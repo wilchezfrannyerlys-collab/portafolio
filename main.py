@@ -145,7 +145,8 @@ try:
 except Exception as e: 
         texto_respuesta = f"Error al consultar Gemini: {e}"
 
-    await enviar_fragmentos(update, texto_respuesta)
+    
+await enviar_fragmentos(update, texto_respuesta)
 
     init_db()
     app = ApplicationBuilder().token(token).build()
