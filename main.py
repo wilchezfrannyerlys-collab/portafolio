@@ -105,14 +105,26 @@ registrar_usuario(user.id, user.first_name, user.username)
 
 filas = obtener_notas(user.id)
     
-if not filas: await update.message.reply_text("Aún no tienes notas guardadas.") 
-    return respuesta = "Tus notas:\n" + "\n".join( f"• #{nota_id}: {contenido}"
-                                                  for nota_id, contenido in filas )
-await enviar_fragmentos(update, respuesta)
-async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: user = update.effective_user if not user or not update.message or not 
-    update.message.text: return 
+if not filas:
+        await update.message.reply_text("Aún no tienes notas guardadas.")
+        return
+
+    respuesta = "Tus notas:\n" + "\n".join(
+        f"• #{nota_id}: {contenido}"
+        for nota_id, contenido in filas
+    )
+    await enviar_fragmentos(update, respuesta)
+async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:  withget_connection()
+    
+    user = update.effective_user
+    
+    if not user or not update.message
+    or not update.message.text: 
+        return 
 registrar_usuario(user.id, user.first_name, user.username) 
+
 prompt = update.message.text 
+
 try: response = await ai_client.aio.models.generate_content( model="gemini-3.5-flash", contents=prompt, ) 
     texto_respuesta = response.text or "No pude generar una respuesta." 
 except Exception as e: texto_respuesta = f"Error al consultar Gemini: {e}" await
