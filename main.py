@@ -14,13 +14,12 @@ def get_connection() -> psycopg.Connection: db_url = os.getenv("DATABASE_URL", "
 if not db_url: raise ValueError("Falta la variable de entorno DATABASE_URL.") 
 return psycopg.connect(db_url) 
 def init_db() -> None: """Crea las tablas en PostgreSQL si aún no existen."""  
-withget_connection() 
 with get_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM usuarios;")
         filas = cur.fetchall()
-        cursor.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
-        cursor.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
+        cur.execute( """ CREATE TABLE IF NOT EXISTS usuarios ( user_id BIGINT PRIMARY KEY, nombre TEXT, username TEXT ) """ )
+        cur.execute( """ CREATE TABLE IF NOT EXISTS notas ( id SERIAL PRIMARY KEY, user_id BIGINT NOT NULL, contenido TEXT NOT NULL, FOREIGN KEY (user_id) REFERENCES usuarios (user_id) ) """ ) 
 conn.commit() 
 def registrar_usuario( 
     user_id: int, 
