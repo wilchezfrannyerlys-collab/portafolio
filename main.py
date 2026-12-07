@@ -45,7 +45,9 @@ with get_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("SELECT * FROM obtener_notas;")
         filas = cur.fetchall() 
-cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", (user_id,), ) 
+cursor: cursor.execute( "SELECT id, contenido FROM notas WHERE user_id = %s ORDER BY id DESC", 
+                       (user_id,),
+                      ) 
 return cursor.fetchall()
 async def enviar_fragmentos(update: Update, 
                             texto: str,
