@@ -1,49 +1,14 @@
- 
 <!DOCTYPE html>
-<html lang="es"> 
- <head> 
-  <meta charset="utf-8" /> 
-  <meta name="viewport" content="width=device-width, initial-scale=1" /> 
-  <title>Inicio | Portafolio Personal</title>
-  <link rel="stylesheet" href="css/style.css" /> 
-  <style>
-   body { 
-    font-family: Arial, sans-serif; 
-    margin: 0; padding: 24px; 
-    background-color: #f4f6f9; 
-    color: #222222;
-   }
-   nav ul {
-    list-style: none; 
-    padding: 0; 
-    display: flex; 
-    gap: 16px; 
-    flex-wrap: wrap; 
-   } 
-   .galeria img { max-width: 100%; 
-                 height: auto; 
-                 display: block; 
-                 margin-bottom: 16px;
-                } 
-   .btn-mensaje {
-    background-color: #0088cc; 
-    color: #ffffff; 
-    border: none; 
-    padding: 12px 24px; 
-    font-size: 16px; 
-    border-radius: 8px; 
-    cursor: pointer;
-   } 
-   .btn-mensaje:hover { 
-    background-color: #006fa6;
-   }
-   #mensaje-box { 
-    margin-top: 12px;
-    font-size: 15px; 
-    color: #333333;
-   } 
-  </style>
- </head>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frannyerlys Wilchez | Portafolio Profesional</title>
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  
   <style>
     /* ===== RESET Y BASE ===== */
     * {
@@ -52,9 +17,6 @@
       box-sizing: border-box;
     }
 
-   img{
-   max-width: 500px;    
- }
     html {
       scroll-behavior: smooth;
     }
@@ -121,7 +83,7 @@
     h1, h2 {
       font-family: 'Orbitron', monospace; /* Tipografía espacial para títulos */
       background: linear-gradient(180deg, #ffffff 0%, #8a9bb5 100%);
-      -webkit-background-clip: text;    
+      -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -0.02em;
     }
@@ -346,6 +308,78 @@
       h1 { font-size: 2.2rem; }
     }
   </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav>
+    <ul>
+      <li><a href="#inicio" class="active">Inicio</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    
+    <!-- SECCIÓN INICIO (Portada) -->
+    <section id="inicio" class="hero">
+      <h1>Portafolio<br>Profesional</h1>
+      <p class="subtitle">Frannyerlys Wilchez</p>
+      
+      <div class="hero-image-container">
+        <!-- IMAGEN 1: Imagen original de la segunda parte de tu código -->
+        <img 
+          class="hero-image" 
+          src="https://img.magnific.com/fotos-premium/resumen-observaciones_1030895-76952.jpg?semt=ais_hybrid&w=740&q=80" 
+          alt="Espacio de trabajo"
+        >
+      </div>
+    </section>
+
+    <!-- SECCIÓN EXPERIENCIA -->
+    <section id="experiencia">
+      <h2>Revisión de Experiencia</h2>
+      <div class="experience-content">
+        <p style="font-size: 1.3rem; color: #e0e0e5;">2 años de experiencia laboral y manual.</p>
+        <p>Estudiante en A.D.S. y conocimiento básico en creación de páginas web.</p>
+        
+        <div class="experience-item">
+          <h3>Desarrollo Web</h3>
+          <p>Creación de interfaces limpias, responsivas y funcionales.</p>
+        </div>
+
+        <div class="experience-item">
+          <h3>Habilidades Técnicas</h3>
+          <ul>
+            <li>HTML5, CSS3, JavaScript básico</li>
+            <li>Maquetación responsive</li>
+            <li>Manejo de VS Code y Git</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- IMAGEN 2: Imagen original de tu tercera parte (sección experiencia) -->
+      <img 
+        class="experience-image" 
+        src="https://www.camarabilbao.com/wp-content/uploads/2021/11/bases-datos-conocimiento-800x436.jpg" 
+        alt="Bases de datos y conocimiento"
+      >
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto" class="contact-content">
+      <h2>Contacto</h2>
+      
+      <!-- IMAGEN 3: Imagen original de tu primera parte (contacto) -->
+      <img 
+        class="contact-image" 
+        src="https://financialcrimeacademy.org/wp-content/uploads/2023/03/2-67-768x432.jpg" 
+        alt="Contacto profesional"
+      >
+
+      <p>¿Tienes un proyecto en mente? Hablemos.</p>
 </header>
  <body>
    <img src='https://i.imgpeek.com/io7Lhxs6n89N' alt="Descripción de la imagen" style="width: 100%; max-width: 300px; height: auto; border-radius: 6px;" />
@@ -373,7 +407,7 @@
    </section> 
   </main> 
   <footer> 
-   <p>&copy; Frannyerlys Wilchez</p> 
+   <p>&copy; Frannyerlys Wilchez</p> <p>¿Tienes un proyecto en mente? Hablemos.</p>
   </footer>
   <script> 
    const URL_CHATBOT = "https://portafolio-2-0kvr.onrender.com/chat";
