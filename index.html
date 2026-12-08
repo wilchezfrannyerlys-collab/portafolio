@@ -610,9 +610,10 @@
         appendMessage(text, "user");
         input.value = "";
         input.disabled = true;
-
+ 
         const typingMsg = appendMessage("Escribiendo...", "bot");
-
+javascript
+ 
         try {
           const res = await fetch(API_URL, {
             method: "POST",
@@ -625,7 +626,8 @@
           }
 
           const data = await res.json();
-          typingMsg.textContent = data.reply || data.response || data.message || "Sin respuesta del servidor.";
+          typingMsg.textContent = data.respuesta || data.reply || data.response || data.message || "Sin respuesta del servidor.";
+[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span
         } catch (err) {
           console.error("Error de conexión con el chatbot:", err);
           typingMsg.remove();
