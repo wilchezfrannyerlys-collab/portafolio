@@ -171,9 +171,7 @@
         agregarMensaje(texto, "usuario"); 
         input.value = ""; btnEnviar.disabled = true; 
         const escribiendo = agregarMensaje("Escribiendo...", "bot"); 
-        try { //   ""https://portafolio-2-0kvr.onrender.com/api/chat" por la URL completa de tu backend si el HTML está en GitHub Pages const respuesta = await fetch(""https://portafolio-2-0kvr.onrender.com/api/chat",{ method: "POST", 
-          headers: {
-            "Content-Type": "application/json" },
+try { //   ""https://portafolio-2-0kvr.onrender.com/api/chat" por la URL completa de tu backend si el HTML está en GitHub Pages const respuesta = await fetch(""https://portafolio-2-0kvr.onrender.com/api/chat",{ method: "POST",             "Content-Type": "application/json" },
           body: JSON.stringify({ mensaje: texto }) }); 
       if (!respuesta.ok) { throw new Error("Error en la respuesta del servidor"); 
               } 
