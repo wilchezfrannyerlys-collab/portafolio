@@ -581,7 +581,7 @@
     const panel = document.getElementById("chat-widget");
     const form = document.getElementById("chat-form");
     const input = document.getElementById("chat-input");
-    const mensajes = document.getElementById("chat-mensajes");
+    const messages = document.getElementById("chat-messages");
 
     if (toggleBtn && panel && input) {
       toggleBtn.addEventListener("click", () => {
@@ -592,16 +592,16 @@
       });
     }
 
-    function appendMensajes(text, type) {
+    function appendmessages(text, type) {
       const div = document.createElement("div");
       div.className = `msg-${type}`;
       div.textContent = text;
-      mensajes.appendChild(div);
-      mensajes.scrollTop = mensajes.scrollHeight;
+     messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
       return div;
     }
 
-    if (form && input && mensajes) {
+    if (form && input && messages) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const text = input.value.trim();
