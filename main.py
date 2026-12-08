@@ -1,6 +1,9 @@
 import os
+import threading
 import psycopg
 from dotenv import load_dotenv
+from flask import Flask, request, jsonify
+from flask_cors import CORS
 from google import genai
 from telegram import Update
 from telegram.ext import (
@@ -52,14 +55,11 @@ def init_db() -> None:
                 CREATE TABLE IF NOT EXISTS usuarios (
                     user_id BIGINT PRIMARY KEY,
                     nombre TEXT,
-                    username TEXT 
+                    username TEXT
                 )
                 """
             )
-             
-        conn.commit()
-        
-                cursor.execute(
+            cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS notas (
                     id SERIAL PRIMARY KEY,
@@ -178,7 +178,7 @@ async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYP
 
     try:
         response = await ai_client.aio.models.generate_content(
-            model="gemini-3.5-flash",
+            model="gemini-2.5-flash",
             contents=prompt,
         )
         texto_respuesta = response.text or "No pude generar una respuesta."
@@ -188,13 +188,50 @@ async def responder_con_gemini(update: Update, context: ContextTypes.DEFAULT_TYP
     await enviar_fragmentos(update, texto_respuesta)
 
 
+# --- Servidor web para Render y tu página ---
+web_app = Flask(__name__)
+CORS(web_app)
+web_ai_client: genai.Client | None = None
+
+
+@web_app.route("/", methods=["GET"])
+def health():
+    return "Bot activo", 200
+
+
+@web_app.route("/chat", methods=["POST"])
+def chat_web():
+    datos = request.get_json(silent=True) or {}
+    mensaje = (datos.get("mensaje") or "").strip()
+    if not mensaje:
+        return jsonify({"error": "Falta el campo 'mensaje'"}), 400
+
+    try:
+        response = web_ai_client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=mensaje,
+        )
+        return jsonify({"respuesta": response.text or "No pude generar una respuesta."})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+def iniciar_servidor_web() -> None:
+    port = int(os.environ.get("PORT", 5000))
+    web_app.run(host="0.0.0.0", port=port, use_reloader=False)
+
+
 def main() -> None:
+    global web_ai_client
     token = obtener_token()
     api_key = obtener_gemini_api_key()
     init_db()
 
+    ai_client = genai.Client(api_key=api_key)
+    web_ai_client = ai_client
+
     app = ApplicationBuilder().token(token).build()
-    app.bot_data["ai_client"] = genai.Client(api_key=api_key)
+    app.bot_data["ai_client"] = ai_client
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("ayuda", ayuda))
@@ -203,6 +240,8 @@ def main() -> None:
     app.add_handler(
         MessageHandler(filters.TEXT & ~filters.COMMAND, responder_con_gemini)
     )
+
+    threading.Thread(target=iniciar_servidor_web, daemon=True).start()
 
     print("Bot encendido")
     app.run_polling()
