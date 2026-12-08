@@ -472,7 +472,7 @@
     }
 
     /* Zona de mensajes */
-    .chat-messages {
+    .chat-mensajes {
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -581,7 +581,7 @@
     const panel = document.getElementById("chat-widget");
     const form = document.getElementById("chat-form");
     const input = document.getElementById("chat-input");
-    const messages = document.getElementById("chat-messages");
+    const mensajes = document.getElementById("chat-mensajes");
 
     if (toggleBtn && panel && input) {
       toggleBtn.addEventListener("click", () => {
@@ -592,16 +592,16 @@
       });
     }
 
-    function appendMessage(text, type) {
+    function appendMensajes(text, type) {
       const div = document.createElement("div");
       div.className = `msg-${type}`;
       div.textContent = text;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
+      mensajes.appendChild(div);
+      mensajes.scrollTop = mensajes.scrollHeight;
       return div;
     }
 
-    if (form && input && messages) {
+    if (form && input && mensajes) {
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const text = input.value.trim();
@@ -617,7 +617,7 @@
           const res = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: text })
+            body: JSON.stringify({ mensajes: text })
           });
 
           if (!res.ok) {
@@ -629,7 +629,7 @@
         } catch (err) {
           console.error("Error de conexión con el chatbot:", err);
           typingMsg.remove();
-          appendMessage(`No se pudo conectar con el chatbot (${err.message}).`, "error");
+          appendMessage(`No se pudo conectar con el chatbot (${err.mensajes}).`, "error");
         } finally {
           input.disabled = false;
           input.focus();
