@@ -147,37 +147,6 @@
     <button type="submit" id="btnEnviar">Enviar</button>
   </form>
 </div>
-
-<script>
-  const btnToggle = document.getElementById("btnChatToggle");
-  const chatPanel = document.getElementById("chatPanel");
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-  const chatMensajes = document.getElementById("chatMensajes");
-
-  // Abrir o cerrar la ventana al pulsar el botón flotante
-  btnToggle.addEventListener("click", () => {
-    chatPanel.classList.toggle("abierto");
-    if (chatPanel.classList.contains("abierto")) {
-      chatInput.focus();
-    }
-  });
-
-  // Enviar mensaje al pulsar "Enviar" o presionar Enter
-  chatForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const texto = chatInput.value.trim();
-    if (!texto) return;
-
-    const msgUsuario = document.createElement("div");
-    msgUsuario.className = "msg usuario";
-    msgUsuario.textContent = texto;
-    chatMensajes.appendChild(msgUsuario);
-
-    chatInput.value = "";
-    chatMensajes.scrollTop = chatMensajes.scrollHeight;
-  });
-</script>
   </head> 
   <body>
     <header> <h1>Portafolio Profesional</h1>
