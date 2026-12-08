@@ -400,7 +400,6 @@
       <button type="submit" id="btnEnviar">Enviar</button>
     </form>
   </div>
-<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -561,84 +560,84 @@
   <div class="chat-box">
     <button type="button" class="chat-toggle-btn">Abrir chat</button>
     <div class="chat-header">Asistente</div>
+<div class="chat-box" id="chat-widget">
+    <button type="button" class="chat-toggle-btn" id="chat-toggle">Abrir chat</button>
+    <div class="chat-header">Asistente</div>
 
-    <div class="chat-messages">
+    <div class="chat-messages" id="chat-messages">
       <div class="msg-bot">¡Hola! Escríbeme tu consulta aquí mismo.</div>
-      <div class="msg-user">hola</div>
-      <div class="msg-error">No se pudo conectar con el chatbot.</div>
     </div>
 
-    <form class="chat-form" method="POST">
-      <input type="text" class="chat-input" placeholder="Escribe un mensaje..." />
+    <form class="chat-form" id="chat-form">
+      <input type="text" class="chat-input" id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off" required />
       <button type="submit" class="chat-send-btn">Enviar</button>
     </form>
   </div>
 
-</body>
-</html>
   <script>
-    const API_URL = "https://portafolio-2-0kvr.onrender.com/chat"; // Cambia esto por tu endpoint real
+    const API_URL = "https://portafolio-2-0kvr.onrender.com/chat";
 
-const toggleBtn = document.getElementById("chat-toggle");
-const closeBtn = document.getElementById("chat-close");
-const panel = document.getElementById("chat-widget");
-const form = document.getElementById("chat-form");
-const input = document.getElementById("chat-input");
-const messages = document.getElementById("chat-messages");
+    const toggleBtn = document.getElementById("chat-toggle");
+    const panel = document.getElementById("chat-widget");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("chat-input");
+    const messages = document.getElementById("chat-messages");
 
-toggleBtn.addEventListener("click", () => {
-  panel.classList.toggle("hidden");
-  if (!panel.classList.contains("hidden")) input.focus();
-});
-
-closeBtn.addEventListener("click", () => {
-  panel.classList.add("hidden");
-});
-
-function appendMessage(text, type) {
-  const div = document.createElement("div");
-  div.className = `msg msg-${type}`;
-  div.textContent = text;
-  messages.appendChild(div);
-  messages.scrollTop = messages.scrollHeight;
-  return div;
-}
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const text = input.value.trim();
-  if (!text) return;
-
-  appendMessage(text, "user");
-  input.value = "";
-  input.disabled = true;
-
-  const typingMsg = appendMessage("Escribiendo...", "bot");
-
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text })
-    });
-
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
+    if (toggleBtn && panel && input) {
+      toggleBtn.addEventListener("click", () => {
+        panel.classList.toggle("is-open");
+        if (panel.classList.contains("is-open")) {
+          input.focus();
+        }
+      });
     }
 
-    const data = await res.json();
-    typingMsg.textContent = data.reply || data.response || "Sin respuesta del servidor.";
-  } catch (err) {
-    console.error("Error de conexión con el chatbot:", err);
-    typingMsg.remove();
-    appendMessage(`No se pudo conectar con el chatbot (${err.message}).`, "error");
-  } finally {
-    input.disabled = false;
-    input.focus();
-  }
-});
+    function appendMessage(text, type) {
+      const div = document.createElement("div");
+      div.className = `msg-${type}`;
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+      return div;
+    }
+
+    if (form && input && messages) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendMessage(text, "user");
+        input.value = "";
+        input.disabled = true;
+
+        const typingMsg = appendMessage("Escribiendo...", "bot");
+
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text })
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          const data = await res.json();
+          typingMsg.textContent = data.reply || data.response || data.message || "Sin respuesta del servidor.";
+        } catch (err) {
+          console.error("Error de conexión con el chatbot:", err);
+          typingMsg.remove();
+          appendMessage(`No se pudo conectar con el chatbot (${err.message}).`, "error");
+        } finally {
+          input.disabled = false;
+          input.focus();
+        }
+      });
+    }
   </script>
-</body> 
+</body>
 </html>
    
   
