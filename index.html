@@ -62,6 +62,7 @@
     <img src="https://img.datacentermarket.es/wp-content/uploads/2025/01/16115523/Bases-de-datos-como-Servicio-3-768x512.jpeg.webp" alt="Bases de datos como servicio" />
    </section> 
    <section>
+    <div id="mensajes></div>
     <button type="button" class="btn-mensaje" id="btnEnviar"> Enviar mensaje 
     </button> <p id="mensaje-box"></p> 
    </section> 
@@ -70,9 +71,26 @@
    <p>&copy; Frannyerlys Wilchez</p> 
   </footer>
   <script> 
+   const URL_CHATBOT = "https://portafolio-2-0kvr.onrender.com/chat";
    const boton = document.getElementById("btnEnviar");
    const cajaMensaje = document.getElementById("mensaje-box"); 
    boton.addEventListener("click", () => { cajaMensaje.textContent = "¡Mensaje enviado!"; });
+
+   caja.innerHTML +=´<p><strong>tú:</strong> ${texto}</p>´;
+   entrada.value = "";
+
+    try {
+        const res = await fetch(URL_CHATBOT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: texto })
+        });
+        const data = await res.json();
+        caja.innerHTML += <p><strong>Bot:</strong> ${data.respuesta || data.error}</p>;
+      } catch (err) {
+        caja.innerHTML += <p><strong>Error:</strong> No se pudo conectar con el servidor.</p>;
+      }
+    });
 </script> 
 </body> 
 </html>
