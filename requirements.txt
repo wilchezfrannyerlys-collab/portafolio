@@ -2,8 +2,7 @@ flask
 flask-cors
 requests
 gunicorn
-psycopg
+psycopg[binary]
 google-genai
 python-telegram-bot
-pyTelegramBotAPI
 python-dotenv
